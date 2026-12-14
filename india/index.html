@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Gym — Train Your Mind Like You Train Your Body</title>
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1474043517040815');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1474043517040815&ev=PageView&noscript=1"/></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Manrope',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden;}
+    h1,h2,h3,.hero-headline,.section-title{font-family:'Cormorant Garamond',serif;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}70%{box-shadow:0 0 0 20px rgba(220,38,38,0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes scaleIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* TOP BAR */
+    .top-bar{background:linear-gradient(90deg,#dc2626,#ef4444);padding:10px 20px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.2px;}
+    .top-bar span{color:#fff200;}
+
+    /* HERO */
+    .hero-wrap{max-width:960px;margin:0 auto;padding:48px 24px 32px;text-align:center;animation:fadeUp .9s ease forwards;}
+    .eyebrow{display:inline-block;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.4);color:#ef4444;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;padding:6px 18px;border-radius:50px;margin-bottom:28px;}
+    .hero-line1{font-size:clamp(20px,2.8vw,38px);font-weight:900;line-height:1.2;color:#fff;margin-bottom:4px;}
+    .hero-line2{font-size:clamp(32px,5vw,64px);font-weight:900;line-height:1.1;color:#ef4444;margin-bottom:16px;}
+    .hero-sub{font-size:clamp(15px,1.8vw,18px);color:#888;line-height:1.7;max-width:680px;margin:0 auto 36px;}
+    .hero-sub strong{color:#ccc;}
+    .hero-proof{font-size:14px;color:#666;margin-top:16px;margin-bottom:0;}
+
+    .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;justify-content:center;}
+    .badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#ccc;font-size:12px;font-weight:700;padding:7px 16px;border-radius:50px;}
+    .badge.hot{background:rgba(220,38,38,.15);border-color:rgba(220,38,38,.4);color:#fca5a5;}
+
+    .cta-btn{display:inline-block;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;font-size:17px;font-weight:800;padding:17px 42px;border-radius:13px;cursor:pointer;border:none;animation:pulse 2.5s infinite;box-shadow:0 8px 32px rgba(220,38,38,.35);transition:transform .2s;}
+    .cta-btn:hover{transform:scale(1.03);}
+    .cta-note{font-size:12px;color:#555;margin-top:11px;}
+
+    /* DIVIDER */
+    .divider{border:none;border-top:1px solid rgba(255,255,255,.07);}
+
+    /* SECTION LABEL */
+    .sec-label{color:#ef4444;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;}
+
+    /* PAIN */
+    .pain-wrap{max-width:860px;margin:0 auto;padding:72px 20px;}
+    .pain-wrap h2{font-size:clamp(24px,3.5vw,40px);font-weight:900;color:#fff;margin-bottom:40px;line-height:1.15;}
+    .pain-wrap h2 span{color:#ef4444;}
+    .pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+    @media(max-width:700px){.pain-grid{grid-template-columns:repeat(2,1fr);}}
+    .pain-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px 14px;text-align:center;transition:border-color .3s,transform .3s,background .3s;}
+    .pain-card:hover{border-color:rgba(220,38,38,.4);transform:translateY(-5px);background:rgba(220,38,38,.06);}
+    .pain-card .p-ico{font-size:34px;margin-bottom:12px;display:block;}
+    .pain-card p{font-size:12px;color:#888;font-weight:600;line-height:1.45;}
+    .pain-cta{margin-top:36px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:14px;padding:22px;text-align:center;font-size:16px;font-weight:700;color:#fff;}
+
+    /* LIGHT */
+    .s-light{background:#f9f5f2;}
+    .s-light .sec-label{color:#dc2626;}
+
+    /* PHOTO QUOTE */
+    .photo-quote{max-width:1060px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+    @media(max-width:720px){.photo-quote{grid-template-columns:1fr;gap:32px;}}
+    .photo-quote img{width:100%;border-radius:20px;display:block;border:2px solid rgba(255,255,255,.08);box-shadow:0 16px 48px rgba(0,0,0,.5);}
+    .photo-quote-text h2{font-size:clamp(28px,3.5vw,50px);font-weight:900;color:#fff;line-height:1.12;}
+    .photo-quote-text h2 span{color:#ef4444;}
+    .photo-quote-text p{font-size:clamp(15px,1.6vw,18px);color:#888;margin-top:18px;max-width:440px;line-height:1.7;}
+
+    /* METHOD */
+    .method-wrap{max-width:900px;margin:0 auto;padding:72px 20px;}
+    .method-wrap h2{font-size:clamp(24px,3.5vw,40px);font-weight:900;color:#fff;margin-bottom:48px;line-height:1.15;}
+    .method-wrap h2 span{color:#ef4444;}
+    .steps-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
+    @media(max-width:600px){.steps-row{grid-template-columns:1fr;}}
+    .step-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:36px 24px;text-align:center;transition:transform .35s,border-color .35s;}
+    .step-card:hover{transform:translateY(-8px);border-color:rgba(220,38,38,.5);}
+    .step-num{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#b91c1c);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 16px rgba(220,38,38,.5);}
+    .step-card .s-ico{font-size:44px;margin-bottom:16px;display:block;}
+    .step-card h3{font-size:17px;font-weight:900;color:#fff;margin-bottom:10px;}
+    .step-card p{font-size:13px;color:#777;line-height:1.65;}
+
+    /* LEARN */
+    .learn-wrap{max-width:860px;margin:0 auto;padding:72px 20px;}
+    .learn-wrap h2{font-size:clamp(24px,3.5vw,42px);font-weight:900;color:#160505;line-height:1.15;margin-bottom:40px;}
+    .learn-wrap h2 span{color:#dc2626;}
+    .learn-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    @media(max-width:580px){.learn-list{grid-template-columns:1fr;}}
+    .learn-item{display:flex;align-items:flex-start;gap:14px;background:rgba(220,38,38,.05);border:1px solid rgba(220,38,38,.15);border-radius:14px;padding:18px 16px;}
+    .learn-item .li-ico{font-size:26px;flex-shrink:0;margin-top:2px;}
+    .learn-item p{font-size:14px;color:#3a1a1a;font-weight:700;line-height:1.5;}
+
+    /* ABOUT */
+    .about-split{max-width:1060px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+    @media(max-width:720px){.about-split{grid-template-columns:1fr;gap:36px;}}
+    .about-photo img{width:100%;border-radius:24px;object-fit:cover;display:block;border:2px solid rgba(255,255,255,.08);box-shadow:0 24px 64px rgba(0,0,0,.6);}
+    .about-text h2{font-size:clamp(26px,3.5vw,42px);font-weight:900;color:#fff;margin-bottom:16px;line-height:1.1;}
+    .about-text h2 span{color:#ef4444;}
+    .about-text p{font-size:15px;color:#777;line-height:1.8;margin-bottom:16px;}
+    .about-credential{display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2);border-radius:10px;margin-bottom:10px;}
+    .about-credential .ac-ico{font-size:20px;flex-shrink:0;}
+    .about-credential p{font-size:13px;color:#ccc;font-weight:600;margin:0;}
+
+    /* TESTIMONIALS */
+    .testimonial-wrap{max-width:960px;margin:0 auto;padding:72px 20px;}
+    .t-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+    @media(max-width:600px){.t-grid{grid-template-columns:1fr;}}
+    .t-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px 24px;}
+    .t-stars{color:#f59e0b;font-size:16px;margin-bottom:12px;letter-spacing:2px;}
+    .t-quote{font-size:14px;color:#ccc;line-height:1.75;margin-bottom:20px;font-style:italic;}
+    .t-name{font-size:13px;font-weight:800;color:#fff;}
+    .t-role{font-size:11px;color:#555;font-weight:600;margin-top:2px;}
+    .t-vid-inner{max-width:1200px;margin:0 auto;}
+    .t-vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+    @media(max-width:580px){.t-vid-grid{grid-template-columns:1fr;}}
+    .t-vid-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);}
+    .t-vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
+
+    /* FAQ */
+    .faq-wrap{max-width:720px;margin:0 auto;padding:72px 20px;}
+    .faq-wrap h2{font-size:clamp(26px,3.5vw,42px);font-weight:900;color:#160505;text-align:center;margin-bottom:48px;line-height:1.1;}
+    .faq-wrap h2 span{color:#dc2626;}
+    .faq-item{border:1px solid rgba(0,0,0,.08);border-radius:14px;overflow:hidden;margin-bottom:10px;background:#fff;}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;cursor:pointer;font-size:15px;font-weight:700;color:#1a0808;}
+    .faq-q .faq-arrow{color:#dc2626;font-size:18px;transition:transform .3s;flex-shrink:0;}
+    .faq-q.open .faq-arrow{transform:rotate(180deg);}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+    .faq-a p{padding:0 20px 18px;font-size:14px;color:#666;line-height:1.75;}
+
+    /* FINAL CTA */
+    .final-cta{max-width:760px;margin:0 auto;padding:88px 24px;text-align:center;}
+    .final-cta h2{font-size:clamp(28px,4.5vw,56px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;}
+    .final-cta h2 span{color:#ef4444;}
+    .final-cta p{font-size:17px;color:#666;line-height:1.7;margin-bottom:36px;}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;}
+    .modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
+    .modal-box{background:#111;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:36px 32px;max-width:460px;width:100%;animation:scaleIn .25s ease;position:relative;}
+    .modal-box h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;}
+    .modal-box .modal-sub{font-size:13px;color:#555;margin-bottom:24px;}
+    .field-label{font-size:12px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:6px;}
+    .field-wrap{margin-bottom:16px;}
+    .field-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:13px 16px;font-size:15px;color:#fff;outline:none;font-family:inherit;transition:border-color .2s;}
+    .field-input:focus{border-color:#ef4444;}
+    .submit-btn{width:100%;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;font-size:17px;font-weight:800;padding:16px;border-radius:12px;border:none;cursor:pointer;margin-top:4px;font-family:inherit;box-shadow:0 6px 24px rgba(220,38,38,.4);}
+    .modal-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#444;font-size:24px;cursor:pointer;}
+    .success-box{text-align:center;}
+    .success-box .big-emoji{font-size:52px;margin-bottom:16px;}
+    .success-box h2{font-size:24px;font-weight:900;color:#fff;margin-bottom:12px;}
+    .success-box p{font-size:14px;color:#888;line-height:1.6;}
+    @media(max-width:480px){.modal-box{padding:28px 20px;}}
+
+    /* STICKY BAR */
+    .sticky-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#111,#1a0000);border-top:1px solid rgba(220,38,38,.3);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:999;transform:translateY(100%);transition:transform .4s ease;box-shadow:0 -8px 32px rgba(0,0,0,.6);}
+    .sticky-bar.visible{transform:translateY(0);}
+    .sticky-bar-text{font-size:13px;color:#aaa;font-weight:600;}
+    .sticky-bar-text strong{color:#fff;display:block;font-size:14px;}
+    .sticky-bar-btn{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;font-size:14px;font-weight:800;padding:11px 24px;border-radius:10px;border:none;cursor:pointer;white-space:nowrap;font-family:inherit;}
+    @media(max-width:480px){.sticky-bar-text{display:none;}}
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  🔴 <span>FREE Masterclass</span> — Limited Spots · 20 December · 11 AM IST
+</div>
+
+<!-- HERO -->
+<section>
+<div class="hero-wrap">
+  <span class="eyebrow">Free Live Online Masterclass</span>
+  <p class="hero-line1">You're Managing Everything.</p>
+  <h1 class="hero-line2">So Why Does It Still Feel Empty?</h1>
+  <p class="hero-sub">
+    You have the salary. The title. The family. The EMIs on track.<br>
+    <strong>So why does it still feel like something is missing?</strong><br><br>
+    This free masterclass will show you exactly why — and how to fix it in 21 days.
+  </p>
+  <div class="badge-row">
+    <span class="badge hot">🔥 Free & Live</span>
+    <span class="badge">📅 20 December · 11 AM IST</span>
+    <span class="badge">💻 Online via Zoom</span>
+    <span class="badge">🇮🇳 For Indian Professionals</span>
+  </div>
+  <button class="cta-btn" onclick="openModal()">👉 Reserve My Free Spot</button>
+  <p class="cta-note">Free · No credit card · Zoom link on WhatsApp</p>
+  <p class="hero-proof reveal">🔥 <strong>500+ Indian professionals</strong> have already registered</p>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PAIN SECTION -->
+<section>
+<div class="pain-wrap">
+  <p class="sec-label reveal" style="text-align:center;">The Mirror</p>
+  <h2 class="reveal" style="text-align:center;">
+    Everything Looks <span>Perfect</span> On The Outside.<br>But Inside — It's A Different Story.
+  </h2>
+  <p style="color:#666;font-size:15px;margin-bottom:36px;text-align:center;" class="reveal">Read these slowly. See which ones feel familiar.</p>
+  <div class="pain-grid">
+    <div class="pain-card reveal"><span class="p-ico">😮‍💨</span><p>You wake up already exhausted — before the day has even started</p></div>
+    <div class="pain-card reveal"><span class="p-ico">📱</span><p>Work ends at 6pm. But your mind never switches off</p></div>
+    <div class="pain-card reveal"><span class="p-ico">😶</span><p>People ask "how are you?" and you say "all good" — when it isn't</p></div>
+    <div class="pain-card reveal"><span class="p-ico">😤</span><p>You come home and snap at the people you love — and hate yourself for it</p></div>
+    <div class="pain-card reveal"><span class="p-ico">🏃</span><p>You've changed jobs, cities, companies — but the same restlessness followed you</p></div>
+    <div class="pain-card reveal"><span class="p-ico">🌙</span><p>You wake up at 3am and your mind immediately starts running</p></div>
+    <div class="pain-card reveal"><span class="p-ico">📚</span><p>You've tried meditation, YouTube, self-help books — nothing has actually changed</p></div>
+    <div class="pain-card reveal"><span class="p-ico">🎭</span><p>It feels like you're performing your life — not actually living it</p></div>
+  </div>
+  <div class="pain-cta reveal">
+    If even 3 of these hit close to home — this page was written for you.
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- REFRAME -->
+<section>
+<div class="photo-quote reveal">
+  <img src="../landing-page/rachana-quote.jpg" alt="Rachanaa Tulsyan" loading="lazy"/>
+  <div class="photo-quote-text">
+    <p class="sec-label">The Truth</p>
+    <h2>This Is Not <span>Stress.</span><br>This Is Programming.</h2>
+    <p>Your mind has been running the same patterns since childhood — please everyone, keep performing, keep surviving. No app, vacation or promotion will change that.</p>
+    <p>Only training will. And that's exactly what <strong style="color:#ef4444;">Mental Gym</strong> is.</p>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="s-light">
+<div class="learn-wrap">
+  <p class="sec-label reveal">In This Masterclass</p>
+  <h2 class="reveal">You Will Learn <span>3 Things</span> Nobody Else Is Teaching</h2>
+  <div class="learn-list">
+    <div class="learn-item reveal">
+      <span class="li-ico">🧠</span>
+      <p>Why your mind keeps repeating the same patterns — and how to break them in just 21 days</p>
+    </div>
+    <div class="learn-item reveal">
+      <span class="li-ico">😶</span>
+      <p>The "I'm Fine" Trap — why Indian professionals suppress everything and what it actually does to your body, relationships and career</p>
+    </div>
+    <div class="learn-item reveal">
+      <span class="li-ico">🎯</span>
+      <p>Rachanaa's RELEASE–RESET–RECLAIM method — a live subconscious technique you will experience during the masterclass itself</p>
+    </div>
+    <div class="learn-item reveal">
+      <span class="li-ico">⚡</span>
+      <p>Why meditation, journaling and positive thinking haven't worked for you — and what actually works for high achievers</p>
+    </div>
+    <div class="learn-item reveal">
+      <span class="li-ico">💼</span>
+      <p>The real reason behind corporate burnout in India — it's not your workload. It's your conditioning. And it can be changed.</p>
+    </div>
+    <div class="learn-item reveal">
+      <span class="li-ico">❤️</span>
+      <p>Why the same issues keep coming up in your relationships — at work, at home, or both — and how to finally end the cycle</p>
+    </div>
+  </div>
+  <div style="margin-top:48px;text-align:center;">
+    <button class="cta-btn reveal" onclick="openModal()" style="animation:pulse 2.5s infinite;">👉 I Want to Learn This — Reserve My Free Spot</button>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- METHOD -->
+<section>
+<div class="method-wrap">
+  <p class="sec-label reveal" style="text-align:center;">The Method</p>
+  <h2 class="reveal" style="text-align:center;">Rachanaa's <span>3-Step Process</span><br>That Actually Works</h2>
+  <div class="steps-row">
+    <div class="step-card reveal">
+      <div class="step-num">1</div>
+      <span class="s-ico">🔓</span>
+      <h3>RELEASE</h3>
+      <p>Everything you've been suppressing — the anger, the fear, the sadness, the pressure of expectations — safely release it. Suppression doesn't make it go away. It makes it control you.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">2</div>
+      <span class="s-ico">🔄</span>
+      <h3>RESET</h3>
+      <p>Reprogram the subconscious mind. The old patterns you've been repeating since childhood — change them at the root. Not the symptoms. The programming itself.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">3</div>
+      <span class="s-ico">👑</span>
+      <h3>RECLAIM</h3>
+      <p>Take your life back — on your own terms. The version of you that was curious, light, and genuine hasn't disappeared. It's just been buried. It's time to bring it back.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section>
+<div class="about-split">
+  <div class="about-photo reveal">
+    <img src="../landing-page/rachana-about.jpg" alt="Rachanaa Tulsyan — Clinical Hypnotherapist" loading="lazy"/>
+  </div>
+  <div class="about-text reveal">
+    <p class="sec-label">Who Is Rachanaa?</p>
+    <h2>She Has <span>Lived</span> This Herself.</h2>
+    <p>Rachanaa Tulsyan is a certified Clinical Hypnotherapist based in London. But her story is not that of a typical therapist.</p>
+    <p>She changed careers. She repeated the same patterns in relationships. She kept saying "I'm fine" and managing everything — until something broke on the inside.</p>
+    <p>That's when she discovered the truth: the problem was never the circumstances. It was the conditioning. And conditioning can be changed.</p>
+    <div class="about-credential">
+      <span class="ac-ico">🎓</span>
+      <p>Certified Clinical Hypnotherapist (UK)</p>
+    </div>
+    <div class="about-credential">
+      <span class="ac-ico">🧠</span>
+      <p>Subconscious Reprogramming Specialist</p>
+    </div>
+    <div class="about-credential">
+      <span class="ac-ico">🌟</span>
+      <p>500+ clients transformed across UK, Europe & India</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- TESTIMONIALS -->
+<section>
+<div class="testimonial-wrap">
+  <p class="sec-label reveal" style="text-align:center;">Real Results</p>
+  <h2 class="reveal" style="font-size:clamp(26px,3.5vw,42px);font-weight:900;text-align:center;margin-bottom:40px;line-height:1.1;">
+    What Changed For <span style="color:#ef4444;">Them</span>
+  </h2>
+  <div class="t-grid">
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"I thought this was just how life was. Rachanaa showed me these were patterns — and patterns can change. Within 3 weeks I was actually sleeping properly for the first time in years."</p>
+      <p class="t-name">Arjun S.</p>
+      <p class="t-role">Senior Manager, Pune</p>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"I was always saying 'I'm fine' — at home, at the office, with friends. For the first time someone explained why we build that habit and how to break it. It was a turning point."</p>
+      <p class="t-name">Priya M.</p>
+      <p class="t-role">IT Professional, Bangalore</p>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Changed companies, changed roles, even changed cities. The restlessness came with me every time. After Rachanaa's session I realised the problem was never out there — and now it's actually shifting."</p>
+      <p class="t-name">Rahul K.</p>
+      <p class="t-role">Finance Professional, Mumbai</p>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"She is god sent for me. I feel happy, light, positive. A completely different energy. I was performing my life before — now I'm actually living it."</p>
+      <p class="t-name">Meera T.</p>
+      <p class="t-role">Business Owner, Delhi</p>
+    </div>
+  </div>
+  <div class="t-vid-inner">
+    <p class="sec-label reveal" style="text-align:center;margin-top:48px;">Video Testimonials</p>
+    <h2 class="reveal" style="text-align:center;margin-bottom:24px;font-size:clamp(26px,3.5vw,44px);font-weight:900;color:#fff;">Hear It From <span style="color:#ef4444;">Them</span></h2>
+    <div class="t-vid-grid">
+      <div class="t-vid-wrap reveal">
+        <iframe src="https://player.vimeo.com/video/1181991350?badge=0&autopause=0&player_id=0&app_id=58479" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="t-vid-wrap reveal">
+        <iframe src="https://player.vimeo.com/video/1181988607?badge=0&autopause=0&player_id=0&app_id=58479" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="t-vid-wrap reveal">
+        <iframe src="https://player.vimeo.com/video/1181989827?badge=0&autopause=0&player_id=0&app_id=58479" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="t-vid-wrap reveal">
+        <iframe src="https://player.vimeo.com/video/1181987028?badge=0&autopause=0&player_id=0&app_id=58479" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- NOT IS / IS -->
+<section class="s-light">
+<div style="max-width:860px;margin:0 auto;padding:72px 24px;">
+  <p class="sec-label reveal" style="text-align:center;">Let's Be Clear</p>
+  <h2 class="reveal" style="font-size:clamp(26px,3.5vw,44px);font-weight:900;color:#160505;line-height:1.15;text-align:center;margin-bottom:48px;">
+    Mental Gym Is <span style="color:#dc2626;">NOT…</span>
+  </h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:48px;" class="reveal">
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">❌</span><p style="font-size:14px;color:#5a4040;font-weight:600;line-height:1.5;">Another meditation app (you've already tried those)</p>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">❌</span><p style="font-size:14px;color:#5a4040;font-weight:600;line-height:1.5;">Motivational content that feels good and changes nothing</p>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">❌</span><p style="font-size:14px;color:#5a4040;font-weight:600;line-height:1.5;">Therapy or psychiatry (we're not diagnosing — we're training)</p>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">❌</span><p style="font-size:14px;color:#5a4040;font-weight:600;line-height:1.5;">A "positive thinking" course you forget by Monday</p>
+    </div>
+  </div>
+
+  <h2 class="reveal" style="font-size:clamp(26px,3.5vw,44px);font-weight:900;color:#160505;line-height:1.15;text-align:center;margin-bottom:32px;">
+    Mental Gym <span style="color:#dc2626;">IS…</span>
+  </h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" class="reveal">
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.2);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">✅</span><p style="font-size:14px;color:#3a1a1a;font-weight:600;line-height:1.5;">Subconscious reprogramming — targeting the root, not the symptom</p>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.2);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">✅</span><p style="font-size:14px;color:#3a1a1a;font-weight:600;line-height:1.5;">Progressive daily training — real, measurable change in 21 days</p>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.2);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">✅</span><p style="font-size:14px;color:#3a1a1a;font-weight:600;line-height:1.5;">Built specifically for high-achieving Indian professionals</p>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:12px;background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.2);border-radius:12px;padding:16px 18px;">
+      <span style="font-size:20px;flex-shrink:0;">✅</span><p style="font-size:14px;color:#3a1a1a;font-weight:600;line-height:1.5;">Results you feel in daily life — not just during the session</p>
+    </div>
+  </div>
+  <div style="margin-top:48px;text-align:center;">
+    <button class="cta-btn reveal" onclick="openModal()" style="animation:pulse 2.5s infinite;">👉 Reserve My Free Spot — 20 December</button>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- FAQ -->
+<section class="s-light" style="background:#f4f0ed;">
+<div class="faq-wrap">
+  <p class="sec-label reveal" style="text-align:center;">Questions</p>
+  <h2 class="reveal">Frequently <span>Asked</span></h2>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is this masterclass really free? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a"><p>Yes, 100% free. No hidden charges, no upsell during the class. Just register, get the Zoom link on WhatsApp, and show up.</p></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What is hypnotherapy — will I be unconscious? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a"><p>Not at all. You remain fully conscious throughout — just in a deeply relaxed state. Rachanaa guides you through a safe, gentle technique. Many people are nervous before the session and surprised by how natural it feels during.</p></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Do I need any prior experience? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a"><p>No. This masterclass is for complete beginners — anyone who feels something isn't right, even if they can't put it into words. No prior knowledge required.</p></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">I'm based in India — is this for me? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a"><p>Yes, absolutely. This masterclass is specifically designed for Indian professionals living in India. It runs online via Zoom at 11 AM IST on 20 December so you can join from anywhere in the country.</p></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What happens after the masterclass? Is there a paid program? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a"><p>At the end, Rachanaa will share details of her 21-Day VIP RESET program — which is optional. The masterclass itself gives you enough to decide whether you want to go further. No pressure at all.</p></div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- FINAL CTA -->
+<section>
+<div class="final-cta">
+  <p class="sec-label reveal" style="text-align:center;">This Is Your Sign</p>
+  <h2 class="reveal">How Much Longer <span>Will You Wait?</span></h2>
+  <p class="reveal">
+    You are not alone. Thousands of Indian professionals are in exactly this place — managing everything on the outside, exhausted on the inside.<br><br>
+    This masterclass is 90 minutes that could change the next 10 years.
+  </p>
+  <button class="cta-btn reveal" onclick="openModal()">👉 Yes, I Want This — Reserve My Free Spot</button>
+  <p class="cta-note" style="margin-top:14px;">Free · Online · 20 December · 11 AM IST</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#050505;padding:32px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.05);">
+  <p style="font-size:12px;color:#333;line-height:1.8;">
+    © 2026 Rachanaa Tulsyan — Rapid Quantum Shift Academy<br>
+    <a href="mailto:hello@rachanaatulsyan.com" style="color:#444;text-decoration:none;">hello@rachanaatulsyan.com</a>
+  </p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">
+    <strong>Mental Gym Masterclass — Free</strong>
+    20 December · 11 AM IST
+  </div>
+  <button class="sticky-bar-btn" onclick="openModal()">Reserve My Spot →</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-form-view">
+      <h3>🧠 Reserve Your Free Spot</h3>
+      <p class="modal-sub">Mental Gym Masterclass — Free & Live · 20 Dec · 11 AM IST</p>
+      <form id="lead-form" onsubmit="submitLead(event)">
+        <div class="field-wrap">
+          <label class="field-label">Your Name *</label>
+          <input id="lead-name" class="field-input" type="text" placeholder="Your full name" required/>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">WhatsApp Number *</label>
+          <input id="lead-phone" class="field-input" type="tel" placeholder="+91 98xxx xxxxx" required/>
+        </div>
+        <button type="submit" class="submit-btn">✅ Confirm My Free Spot →</button>
+        <p style="font-size:11px;color:#333;text-align:center;margin-top:10px;">We'll send your Zoom link via WhatsApp</p>
+      </form>
+    </div>
+    <div id="modal-success-view" class="success-box" style="display:none;">
+      <div class="big-emoji">🎉</div>
+      <h2>You're Registered!</h2>
+      <p>Your spot for the <strong>Mental Gym Masterclass</strong> is confirmed.</p>
+      <p style="font-size:14px;color:#aaa;margin:16px 0 8px;font-weight:700;">👇 Join the WhatsApp Group for your Zoom link:</p>
+      <a href="https://chat.whatsapp.com/DErZ5Qwi7aSC6JmWOPzPZe?mode=gi_t" target="_blank" style="display:block;background:#25D366;color:#fff;font-size:16px;font-weight:800;padding:14px 20px;border-radius:12px;text-decoration:none;margin:8px 0 16px;text-align:center;">📲 Join WhatsApp Group →</a>
+      <button class="submit-btn" onclick="closeModal()" style="background:#1a1a1a;font-size:13px;padding:12px;">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTlLRvuTBQfAgoftko0LscWjqKnkkircu5ye2-Q6VKisnnc-ZZgKFY2CN3vIP1R8pG/exec';
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.pain-card').forEach((el,i) => { el.style.transitionDelay = (i * 0.06) + 's'; });
+
+  window.addEventListener('scroll', () => {
+    const bar = document.getElementById('stickyBar');
+    if (window.scrollY > 500) bar.classList.add('visible');
+    else bar.classList.remove('visible');
+  });
+
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modal-form-view').style.display = 'block';
+    document.getElementById('modal-success-view').style.display = 'none';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('modal-form-view').style.display = 'block';
+    document.getElementById('modal-success-view').style.display = 'none';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  function toggleFaq(el) {
+    const a = el.nextElementSibling;
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-q.open').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.style.maxHeight = null;
+    });
+    if (!isOpen) {
+      el.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  }
+
+  async function submitLead(e) {
+    e.preventDefault();
+    const name = document.getElementById('lead-name').value.trim();
+    const phone = document.getElementById('lead-phone').value.trim();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Registering...';
+    btn.disabled = true;
+
+    if (typeof fbq !== 'undefined') fbq('track', 'Lead');
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, phone, source: 'India Landing Page', timestamp: new Date().toISOString() })
+      });
+    } catch(err) {}
+
+    document.getElementById('modal-form-view').style.display = 'none';
+    document.getElementById('modal-success-view').style.display = 'block';
+  }
+</script>
+</body>
+</html>
